@@ -1,0 +1,24 @@
+name: Debian VPS
+
+on:
+  workflow_dispatch:   # lets you start manually
+
+jobs:
+  debian-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Update system
+        run: |
+          sudo apt update && sudo apt upgrade -y
+
+      - name: Install Debian packages
+        run: |
+          sudo apt install -y curl wget git htop
+
+      - name: Show system info
+        run: |
+          uname -a
+          lsb_release -a || cat /etc/os-release
